@@ -1,0 +1,172 @@
+{
+  "x-data": {
+    "prefix": "x-data",
+    "description": "Defines a chunk of HTML as an Alpine component and provides reactive data",
+    "body": "x-data=\"{ $1 }\""
+  },
+  "x-data-object": {
+    "prefix": "x-data-obj",
+    "description": "x-data with common object structure",
+    "body": "x-data=\"{\n  $1: $2,\n  init() {\n    $3\n  }\n}\""
+  },
+  "x-init": {
+    "prefix": "x-init",
+    "description": "Allows you to hook into the initialization phase of any element",
+    "body": "x-init=\"$1\""
+  },
+  "x-effect": {
+    "prefix": "x-effect",
+    "description": "Automatically watches and re-evaluates expression when dependencies change",
+    "body": "x-effect=\"$1\""
+  },
+  "x-show": {
+    "prefix": "x-show",
+    "description": "Provides an expressive way to show and hide DOM elements",
+    "body": "x-show=\"$1\""
+  },
+  "x-bind": {
+    "prefix": "x-bind",
+    "description": "Set HTML attributes on elements based on JavaScript expressions",
+    "body": "x-bind:${1:attribute}=\"$2\""
+  },
+  "x-bind-class": {
+    "prefix": ":class",
+    "description": "Bind CSS classes conditionally",
+    "body": ":class=\"{ '$1': $2 }\""
+  },
+  "x-bind-style": {
+    "prefix": ":style",
+    "description": "Bind inline styles",
+    "body": ":style=\"{ '$1': $2 }\""
+  },
+  "x-on": {
+    "prefix": "x-on",
+    "description": "Allows running code on dispatched DOM events",
+    "body": "x-on:${1:click}=\"$2\""
+  },
+  "x-on-click": {
+    "prefix": "@click",
+    "description": "Handle click events",
+    "body": "@click=\"$1\""
+  },
+  "x-on-submit": {
+    "prefix": "@submit",
+    "description": "Handle form submit events",
+    "body": "@submit.prevent=\"$1\""
+  },
+  "x-on-keydown": {
+    "prefix": "@keydown",
+    "description": "Handle keydown events",
+    "body": "@keydown.${1:enter}=\"$2\""
+  },
+  "x-text": {
+    "prefix": "x-text",
+    "description": "Sets the text content of an element",
+    "body": "x-text=\"$1\""
+  },
+  "x-html": {
+    "prefix": "x-html",
+    "description": "Sets the innerHTML of an element",
+    "body": "x-html=\"$1\""
+  },
+  "x-model": {
+    "prefix": "x-model",
+    "description": "Adds two-way data binding to an input element",
+    "body": "x-model=\"$1\""
+  },
+  "x-model-number": {
+    "prefix": "x-model.number",
+    "description": "x-model with number modifier",
+    "body": "x-model.number=\"$1\""
+  },
+  "x-model-debounce": {
+    "prefix": "x-model.debounce",
+    "description": "x-model with debounce modifier",
+    "body": "x-model.debounce.${1:500ms}=\"$2\""
+  },
+  "x-modelable": {
+    "prefix": "x-modelable",
+    "description": "Expose an Alpine property as a target for x-model",
+    "body": "x-modelable=\"$1\""
+  },
+  "x-if": {
+    "prefix": "x-if",
+    "description": "Conditionally include a chunk of HTML",
+    "body": "<template x-if=\"$1\">\n  $2\n</template>"
+  },
+  "x-for": {
+    "prefix": "x-for",
+    "description": "Repeat a template element for each item in an array",
+    "body": "<template x-for=\"${1:item} in ${2:items}\">\n  $3\n</template>"
+  },
+  "x-for-key": {
+    "prefix": "x-for-key",
+    "description": "x-for with key for better performance",
+    "body": "<template x-for=\"${1:item} in ${2:items}\" :key=\"${3:item.id}\">\n  $4\n</template>"
+  },
+  "x-transition": {
+    "prefix": "x-transition",
+    "description": "Apply CSS transitions to an element",
+    "body": "x-transition$1"
+  },
+  "x-transition-enter": {
+    "prefix": "x-transition-enter",
+    "description": "Define classes for enter transition",
+    "body": "x-transition:enter=\"$1\" x-transition:enter-start=\"$2\" x-transition:enter-end=\"$3\""
+  },
+  "x-transition-leave": {
+    "prefix": "x-transition-leave",
+    "description": "Define classes for leave transition",
+    "body": "x-transition:leave=\"$1\" x-transition:leave-start=\"$2\" x-transition:leave-end=\"$3\""
+  },
+  "x-cloak": {
+    "prefix": "x-cloak",
+    "description": "Hide an element until Alpine is finished initializing",
+    "body": "x-cloak"
+  },
+  "x-ignore": {
+    "prefix": "x-ignore",
+    "description": "Prevent Alpine from initializing a chunk of HTML",
+    "body": "x-ignore"
+  },
+  "x-ref": {
+    "prefix": "x-ref",
+    "description": "Reference elements directly in your component",
+    "body": "x-ref=\"$1\""
+  },
+  "x-teleport": {
+    "prefix": "x-teleport",
+    "description": "Move an element to another part of the DOM",
+    "body": "x-teleport=\"$1\""
+  },
+  "alpine-component": {
+    "prefix": "alpine-comp",
+    "description": "Basic Alpine.js component structure",
+    "body": "<div x-data=\"{\n  $1: $2,\n  \n  init() {\n    $3\n  },\n  \n  ${4:method}() {\n    $5\n  }\n}\">\n  $6\n</div>"
+  },
+  "alpine-modal": {
+    "prefix": "alpine-modal",
+    "description": "Basic Alpine.js modal component",
+    "body": "<div x-data=\"{ open: false }\">\n  <button @click=\"open = true\">$1</button>\n  \n  <div x-show=\"open\" x-transition class=\"${2:modal}\">\n    <div @click.away=\"open = false\" class=\"${3:modal-content}\">\n      <button @click=\"open = false\">�</button>\n      $4\n    </div>\n  </div>\n</div>"
+  },
+  "alpine-toggle": {
+    "prefix": "alpine-toggle",
+    "description": "Simple toggle component",
+    "body": "<div x-data=\"{ ${1:show}: false }\">\n  <button @click=\"$1 = !$1\">$2</button>\n  <div x-show=\"$1\" x-transition>\n    $3\n  </div>\n</div>"
+  },
+  "alpine-form": {
+    "prefix": "alpine-form",
+    "description": "Basic Alpine.js form with validation",
+    "body": "<div x-data=\"{\n  ${1:formData}: {\n    ${2:name}: '',\n    ${3:email}: ''\n  },\n  \n  ${4:submit}() {\n    $5\n  }\n}\">\n  <form @submit.prevent=\"$4\">\n    <input type=\"text\" x-model=\"$1.$2\" placeholder=\"$2\">\n    <input type=\"email\" x-model=\"$1.$3\" placeholder=\"$3\">\n    <button type=\"submit\">$6</button>\n  </form>\n</div>"
+  },
+  "alpine-cdn": {
+    "prefix": "alpine-cdn",
+    "description": "Add Alpine.js CDN script tag",
+    "body": "<script defer src=\"https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js\"></script>"
+  },
+  "alpine-store": {
+    "prefix": "alpine-store",
+    "description": "Create Alpine.js global store",
+    "body": "<script>\n  Alpine.store('${1:storeName}', {\n    ${2:data}: $3,\n    \n    ${4:method}() {\n      $5\n    }\n  })\n</script>"
+  }
+}
